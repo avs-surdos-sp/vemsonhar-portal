@@ -92,6 +92,8 @@ export default function Header() {
   }, [])
 
   useEffect(() => {
+    // Fecha os menus ao navegar, inclusive pelo histórico do navegador.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMenuAberto(false)
     setMobileExpanded(null)
     setDropdownOpen(null)

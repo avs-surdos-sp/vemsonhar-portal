@@ -8,6 +8,8 @@ export default function StudioPage() {
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
+    // O Studio depende do navegador e só deve montar após a hidratação.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true)
   }, [])
 

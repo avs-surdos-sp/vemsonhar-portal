@@ -22,6 +22,8 @@ export default function AccessibilityBar() {
 
     if (hc) {
       document.documentElement.setAttribute('data-hc', '1')
+      // A restauração depende do armazenamento disponível após a hidratação.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setHighContrast(true)
     }
     if (fs !== 'normal') {

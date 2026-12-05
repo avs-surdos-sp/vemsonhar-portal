@@ -54,6 +54,8 @@ export default function HandsBackground({ cols = 8, rows = 5, className = '' }: 
   const [hands, setHands] = useState<Hand[]>([])
 
   useEffect(() => {
+    // Sorteia o padrão decorativo após a hidratação.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setHands(generateHands(cols, rows))
   }, [cols, rows])
 

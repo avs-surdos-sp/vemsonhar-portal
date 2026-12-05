@@ -38,6 +38,11 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // O AVS mantém suas instruções de desenvolvimento nos próprios documentos SDD.
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
   compress: true,
   poweredByHeader: false,
   reactStrictMode: true,
