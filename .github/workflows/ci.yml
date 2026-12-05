@@ -1,0 +1,41 @@
+name: Validação do AVS
+
+on:
+  pull_request:
+    branches:
+      - dev
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Lint, tokens e build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - name: Instalar dependências
+        run: npm ci
+      - name: ESLint
+        run: npm run lint
+      - name: Tokens de design
+        env:
+          AVS_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: npm run lint:tokens -- "$AVS_BASE_SHA"
+      - name: Simulação das consultas do Sanity
+        run: npm run test:sanity
+      - name: Build
+        run: npm run build
