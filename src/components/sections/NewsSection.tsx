@@ -2,6 +2,7 @@ import React from 'react'
 import Link from 'next/link'
 import { ArrowRight, Newspaper, Tag, Clock } from 'lucide-react'
 import { sanityClient, urlFor } from '@/lib/sanity'
+import { homeNewsQuery } from '@/lib/sanity-queries.mjs'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -31,22 +32,11 @@ function formatDate(iso: string) {
   return `${String(d.getUTCDate()).padStart(2, '0')} ${MESES[d.getUTCMonth()]} ${d.getUTCFullYear()}`
 }
 
-const QUERY = `
-  *[_type == "noticia"] | order(dataPublicacao desc) [0...3] {
-    titulo,
-    "slug": slug.current,
-    categoria,
-    dataPublicacao,
-    resumo,
-    imagemCapa
-  }
-`
-
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export default async function NewsSection() {
   const noticias = await sanityClient
-    .fetch<NoticiaPreview[]>(QUERY, {}, { next: { revalidate: 60 } })
+    .fetch<NoticiaPreview[]>(homeNewsQuery, {}, { next: { revalidate: 60 } })
     .catch(() => [] as NoticiaPreview[])
 
   return (

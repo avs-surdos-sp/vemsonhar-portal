@@ -1,0 +1,23 @@
+:root {
+  --avs-color-navy: #14387F;
+  --avs-color-navy-dark: #061B45;
+  --avs-color-orange: #F7931E;
+  --avs-color-orange-dark: #C27215;
+  --avs-color-blue: #0069B4;
+  --avs-color-pix-icon-tint: #0069B418;
+
+  --avs-gradient-donation-header: linear-gradient(
+    135deg,
+    var(--avs-color-orange) 0%,
+    var(--avs-color-orange-dark) 100%
+  );
+  --avs-gradient-header-accent: linear-gradient(
+    90deg,
+    var(--avs-color-navy) 0%,
+    var(--avs-color-orange) 25%,
+    var(--avs-color-blue) 50%,
+    var(--avs-color-orange) 75%,
+    var(--avs-color-navy) 100%
+  );
+  --avs-blur-header: 12px;
+}

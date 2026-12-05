@@ -1,4 +1,5 @@
 import { sanityClient, urlFor } from '@/lib/sanity'
+import { articleListQuery } from '@/lib/sanity-queries.mjs'
 import { BookOpen, ArrowRight, User, Calendar } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -21,10 +22,6 @@ export interface Artigo {
   destaque?: boolean
 }
 
-const QUERY = `*[_type == "artigo" && ativo == true] | order(destaque desc, dataPublicacao desc) {
-  _id, titulo, slug, categoria, autor, dataPublicacao, resumo, imagemCapa, destaque
-}`
-
 export const revalidate = 60
 
 const categoriaColors: Record<string, string> = {
@@ -46,7 +43,7 @@ function formatDate(iso: string) {
 }
 
 export default async function BlogPage() {
-  const artigos: Artigo[] = await sanityClient.fetch(QUERY)
+  const artigos: Artigo[] = await sanityClient.fetch(articleListQuery)
   const destaque = artigos.find((a) => a.destaque)
   const demais   = artigos.filter((a) => a._id !== destaque?._id)
 

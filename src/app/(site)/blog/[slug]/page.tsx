@@ -1,4 +1,5 @@
 import { sanityClient, urlFor } from '@/lib/sanity'
+import { articleSlugsQuery, articleMetadataQuery, articleBySlugQuery } from '@/lib/sanity-queries.mjs'
 import { PortableText } from '@portabletext/react'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
@@ -40,7 +41,7 @@ interface Props { params: Promise<{ slug: string }> }
 
 export async function generateStaticParams() {
   const slugs: { slug: { current: string } }[] = await sanityClient.fetch(
-    `*[_type == "artigo" && ativo == true]{ slug }`
+    articleSlugsQuery
   )
   return slugs.map((a) => ({ slug: a.slug.current }))
 }
@@ -48,7 +49,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const artigo: Artigo | null = await sanityClient.fetch(
-    `*[_type == "artigo" && slug.current == $slug][0]{ titulo, resumo }`, { slug }
+    articleMetadataQuery, { slug }
   )
   if (!artigo) return {}
   return { title: `${artigo.titulo} — ASESP`, description: artigo.resumo }
@@ -101,9 +102,7 @@ const ptComponents = {
 export default async function ArtigoPage({ params }: Props) {
   const { slug } = await params
   const artigo: Artigo | null = await sanityClient.fetch(
-    `*[_type == "artigo" && slug.current == $slug][0]{
-      _id, titulo, slug, categoria, autor, dataPublicacao, resumo, imagemCapa, conteudo
-    }`,
+    articleBySlugQuery,
     { slug }
   )
 

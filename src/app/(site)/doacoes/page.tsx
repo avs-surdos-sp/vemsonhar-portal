@@ -21,7 +21,7 @@ export default function DoacoesPage() {
   return (
     <main>
       {/* Page Header */}
-      <section className="py-12 px-4 text-center" style={{ background: 'linear-gradient(135deg, #F7931E 0%, #C27215 100%)' }} aria-labelledby="doacoes-titulo">
+      <section className="py-12 px-4 text-center" style={{ background: 'var(--avs-gradient-donation-header)' }} aria-labelledby="doacoes-titulo">
         <h1 id="doacoes-titulo" className="text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-3">
           Contribua e transforme vidas
         </h1>
@@ -36,8 +36,8 @@ export default function DoacoesPage() {
 
           {/* Sua contribuição permite */}
           <section aria-labelledby="impacto-titulo">
-            <p className="section-label text-[#F7931E] mb-2">Contribuição</p>
-            <h2 id="impacto-titulo" className="text-xl font-extrabold text-[#14387F] mb-5 tracking-tight">
+            <p className="section-label text-avs-orange mb-2">Contribuição</p>
+            <h2 id="impacto-titulo" className="text-xl font-extrabold text-avs-navy mb-5 tracking-tight">
               Sua doação permite
             </h2>
             <ul className="list-none space-y-2.5">
@@ -64,23 +64,23 @@ export default function DoacoesPage() {
             className="rounded-2xl border border-[#eef2f8] bg-white shadow-sm overflow-hidden flex flex-col"
           >
             <div className="p-7 flex flex-col flex-1">
-              <p className="section-label text-[#14387F] mb-2">Como doar</p>
-              <h2 id="pix-titulo" className="text-xl font-extrabold text-[#14387F] mb-5 tracking-tight">
+              <p className="section-label text-avs-navy mb-2">Como doar</p>
+              <h2 id="pix-titulo" className="text-xl font-extrabold text-avs-navy mb-5 tracking-tight">
                 Doe via PIX
               </h2>
 
               <div className="flex flex-col items-center text-center">
                 <div
                   className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4"
-                  style={{ background: '#0069B418' }}
+                  style={{ background: 'var(--avs-color-pix-icon-tint)' }}
                 >
-                  <QrCode size={28} className="text-[#0069B4]" aria-hidden="true" />
+                  <QrCode size={28} className="text-avs-blue" aria-hidden="true" />
                 </div>
 
                 <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2">
                   Chave PIX · WhatsApp
                 </p>
-                <p className="font-mono text-2xl font-extrabold text-[#14387F] select-all mb-4 tracking-wide">
+                <p className="font-mono text-2xl font-extrabold text-avs-navy select-all mb-4 tracking-wide">
                   {CHAVE_PIX}
                 </p>
 
@@ -89,7 +89,7 @@ export default function DoacoesPage() {
             </div>
 
             {/* Importante / WhatsApp */}
-            <div className="bg-[#14387F] px-6 py-5">
+            <div className="bg-avs-navy px-6 py-5">
               <div className="flex items-start gap-3 mb-3">
                 <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
                   <MessageCircle size={15} className="text-white" aria-hidden="true" />

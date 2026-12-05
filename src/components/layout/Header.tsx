@@ -114,7 +114,7 @@ export default function Header() {
       className={`fixed left-0 right-0 z-50 h-24 transition-all duration-300 ${
         scrolled ? 'top-0 shadow-md' : 'top-14 shadow-none'
       }`}
-      style={{ background: 'rgba(255,255,255,0.97)', backdropFilter: 'blur(12px)' }}
+      style={{ background: 'rgba(255,255,255,0.97)', backdropFilter: 'blur(var(--avs-blur-header))' }}
     >
       {/* Linha de acento colorida animada no topo */}
       <div
@@ -124,15 +124,14 @@ export default function Header() {
         <div
           className="h-full w-[200%] header-accent-shimmer"
           style={{
-            background:
-              'linear-gradient(90deg, #14387F 0%, #F7931E 25%, #0069B4 50%, #F7931E 75%, #14387F 100%)',
+            background: 'var(--avs-gradient-header-accent)',
           }}
         />
       </div>
 
       {/* Scroll progress bar */}
       <div
-        className="absolute bottom-0 left-0 h-0.5 bg-[#F7931E] transition-all duration-100 pointer-events-none"
+        className="absolute bottom-0 left-0 h-0.5 bg-avs-orange transition-all duration-100 pointer-events-none"
         style={{ width: `${scrollProgress}%` }}
         aria-hidden="true"
       />
@@ -182,8 +181,8 @@ export default function Header() {
                     aria-expanded={isOpen}
                     className={`group relative flex items-center gap-1 px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 ${
                       isGroupActive
-                        ? 'text-[#14387F] bg-transparent'
-                        : 'text-[#14387F] hover:text-[#14387F] hover:bg-transparent'
+                        ? 'text-avs-navy bg-transparent'
+                        : 'text-avs-navy hover:text-avs-navy hover:bg-transparent'
                     }`}
                   >
                     {link.label}
@@ -193,7 +192,7 @@ export default function Header() {
                     />
                     {/* Underline */}
                     <span
-                      className={`absolute bottom-1 left-4 right-5 h-[2.5px] rounded-full bg-[#F7931E] transition-transform duration-300 origin-center ${
+                      className={`absolute bottom-1 left-4 right-5 h-[2.5px] rounded-full bg-avs-orange transition-transform duration-300 origin-center ${
                         isGroupActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                       }`}
                     />
@@ -215,7 +214,7 @@ export default function Header() {
                             href={sub.href}
                             role="menuitem"
                             onClick={() => setDropdownOpen(null)}
-                            className="block px-4 py-2.5 text-sm font-medium text-gray-700 hover:text-white hover:bg-[#14387F] transition-colors"
+                            className="block px-4 py-2.5 text-sm font-medium text-gray-700 hover:text-white hover:bg-avs-navy transition-colors"
                           >
                             {sub.label}
                           </Link>
@@ -233,14 +232,14 @@ export default function Header() {
                 href={link.href}
                 className={`group relative px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 ${
                   isActive
-                    ? 'text-[#14387F] bg-transparent'
-                    : 'text-[#14387F] hover:text-[#14387F] hover:bg-transparent'
+                    ? 'text-avs-navy bg-transparent'
+                    : 'text-avs-navy hover:text-avs-navy hover:bg-transparent'
                 }`}
               >
                 {link.label}
                 {/* Underline */}
                 <span
-                  className={`absolute bottom-1 left-4 right-4 h-[2.5px] rounded-full bg-[#F7931E] transition-transform duration-300 origin-center ${
+                  className={`absolute bottom-1 left-4 right-4 h-[2.5px] rounded-full bg-avs-orange transition-transform duration-300 origin-center ${
                     isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                   }`}
                 />
@@ -263,7 +262,7 @@ export default function Header() {
 
         {/* Botão mobile */}
         <button
-          className="md:hidden p-2 text-[#14387F] rounded-lg hover:bg-gray-100 transition-colors"
+          className="md:hidden p-2 text-avs-navy rounded-lg hover:bg-gray-100 transition-colors"
           onClick={() => setMenuAberto(!menuAberto)}
           aria-label={menuAberto ? 'Fechar menu' : 'Abrir menu'}
           aria-expanded={menuAberto}
@@ -279,7 +278,7 @@ export default function Header() {
         className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${
           menuAberto ? 'max-h-160 opacity-100' : 'max-h-0 opacity-0'
         }`}
-        style={{ background: 'rgba(27, 58, 107, 0.97)', backdropFilter: 'blur(12px)' }}
+        style={{ background: 'rgba(27, 58, 107, 0.97)', backdropFilter: 'blur(var(--avs-blur-header))' }}
         aria-label="Navegação mobile"
       >
         <div className="px-4 py-3 flex flex-col gap-1 border-t border-white/10">

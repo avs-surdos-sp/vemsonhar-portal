@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "../styles/tokens.css";
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
@@ -56,6 +57,9 @@
   --color-brand-gray: var(--brand-gray);
   --color-brand-white: var(--brand-white);
   --color-brand-black: var(--brand-black);
+  --color-avs-navy: var(--avs-color-navy);
+  --color-avs-orange: var(--avs-color-orange);
+  --color-avs-blue: var(--avs-color-blue);
 }
 
 :root {
@@ -81,11 +85,11 @@
   --input: oklch(0.914 0 0);
   --ring: oklch(0.30 0.11 253);
   /* Brand tokens — paleta oficial AVS (gerada do logotipo) */
-  --brand-navy: #14387F;        /* azul marinho (primário) */
-  --brand-navy-dark: #061B45;   /* navy escuro (gradientes) */
-  --brand-orange: #F7931E;      /* laranja (CTA principal) */
-  --brand-orange-dark: #C27215; /* laranja escuro (hover) */
-  --brand-blue: #0069B4;        /* azul médio (links/ícones) */
+  --brand-navy: var(--avs-color-navy);
+  --brand-navy-dark: var(--avs-color-navy-dark);
+  --brand-orange: var(--avs-color-orange);
+  --brand-orange-dark: var(--avs-color-orange-dark);
+  --brand-blue: var(--avs-color-blue);
   --brand-cyan: #20FFFF;        /* ciano brilhante (acento) */
   --brand-gray: #CCCCCC;        /* cinza neutro */
   --brand-white: #FFFFFF;
@@ -352,7 +356,8 @@ html[data-hc="1"] header button:hover {
 }
 
 /* Dropdown "Ver tudo em Transparência" link */
-html[data-hc="1"] header .text-\[\#14387F\] {
+html[data-hc="1"] header .text-\[\#14387F\],
+html[data-hc="1"] header .text-avs-navy {
   color: #e8e8e8 !important;
 }
 
@@ -426,6 +431,7 @@ html[data-hc="1"] .text-gray-900 {
 
 /* Navy e azul → branco */
 html[data-hc="1"] .text-\[\#14387F\],
+html[data-hc="1"] .text-avs-navy,
 html[data-hc="1"] .text-\[\#1565C0\] {
   color: #ffffff !important;
 }

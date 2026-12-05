@@ -1,20 +1,11 @@
 import { sanityClient } from '@/lib/sanity'
+import { newsListQuery } from '@/lib/sanity-queries.mjs'
 import NewsClient, { type Noticia } from './NewsClient'
-
-const query = `*[_type == "noticia"] | order(dataPublicacao desc) {
-  _id,
-  titulo,
-  slug,
-  categoria,
-  dataPublicacao,
-  resumo,
-  imagemCapa
-}`
 
 export const revalidate = 60
 
 export default async function NoticiasPage() {
-  const noticias: Noticia[] = await sanityClient.fetch(query)
+  const noticias: Noticia[] = await sanityClient.fetch(newsListQuery)
 
   return (
     <main>

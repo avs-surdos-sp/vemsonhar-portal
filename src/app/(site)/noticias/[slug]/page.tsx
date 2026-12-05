@@ -1,4 +1,5 @@
 import { sanityClient, urlFor } from '@/lib/sanity'
+import { newsSlugsQuery, newsMetadataQuery, newsBySlugQuery } from '@/lib/sanity-queries.mjs'
 import { PortableText } from '@portabletext/react'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
@@ -54,7 +55,7 @@ interface Props {
 
 export async function generateStaticParams() {
   const slugs: { slug: { current: string } }[] = await sanityClient.fetch(
-    `*[_type == "noticia"]{ slug }`
+    newsSlugsQuery
   )
   return slugs.map((n) => ({ slug: n.slug.current }))
 }
@@ -62,7 +63,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const noticia: Noticia | null = await sanityClient.fetch(
-    `*[_type == "noticia" && slug.current == $slug][0]{ titulo, resumo }`,
+    newsMetadataQuery,
     { slug }
   )
   if (!noticia) return {}
@@ -74,10 +75,7 @@ export const revalidate = 60
 export default async function NoticiaPage({ params }: Props) {
   const { slug } = await params
   const noticia: Noticia | null = await sanityClient.fetch(
-    `*[_type == "noticia" && slug.current == $slug][0]{
-      _id, titulo, slug, categoria, dataPublicacao, resumo, imagemCapa, conteudo,
-      galeria[]{ _key, asset, alt, legenda }
-    }`,
+    newsBySlugQuery,
     { slug }
   )
 

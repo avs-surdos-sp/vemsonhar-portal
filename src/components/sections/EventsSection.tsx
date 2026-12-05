@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowRight, Calendar, MapPin, Clock } from 'lucide-react'
 import { sanityClient } from '@/lib/sanity'
+import { upcomingEventsQuery } from '@/lib/sanity-queries.mjs'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -24,19 +25,13 @@ function parseDate(iso: string) {
   }
 }
 
-const QUERY = `
-  *[_type == "evento" && ativo == true && data >= $today] | order(data asc) [0...4] {
-    _id, titulo, data, horaInicio, local, descricao
-  }
-`
-
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export default async function EventsSection() {
   const today = new Date().toISOString().split('T')[0]
 
   const eventos = await sanityClient
-    .fetch<Evento[]>(QUERY, { today }, { next: { revalidate: 60 } })
+    .fetch<Evento[]>(upcomingEventsQuery, { today }, { next: { revalidate: 60 } })
     .catch(() => [] as Evento[])
 
   return (

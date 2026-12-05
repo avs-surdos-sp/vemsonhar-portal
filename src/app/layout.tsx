@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import SiteChrome from "@/components/layout/SiteChrome";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const inter = Inter({
@@ -44,11 +43,7 @@ export default function RootLayout({
       <body
         className={`${inter.variable} antialiased flex flex-col min-h-screen`}
       >
-        {/*
-          SiteChrome renderiza AccessibilityBar + Header + Footer apenas
-          fora do /studio — o Sanity Studio precisa da tela toda livre.
-        */}
-        <SiteChrome>{children}</SiteChrome>
+        {children}
         <SpeedInsights />
       </body>
     </html>
