@@ -1,186 +1,106 @@
 # VemSonhar — Portal da ASESP
 
-Site institucional da **ASESP** (Associação de Surdos do Estado de São Paulo).
+Portal institucional da Associação de Surdos do Estado de São Paulo – Vem Sonhar (AVS), voltado à comunidade surda paulista. Reúne a história da associação, diretoria, núcleos e projetos, notícias, artigos, agenda, transparência, contato e doações via Pix.
 
-O portal reúne informações sobre a associação, sua diretoria e conselhos, agenda de eventos, notícias da comunidade surda paulista, prestação de contas e canais para entrar em contato ou fazer uma doação.
+## Desenvolvimento local
 
-Desenvolvido com foco em acessibilidade: alto contraste, ajuste de tamanho de fonte, navegação por teclado e marcação semântica.
-
----
-
-## Stack
-
-| Camada           | Tecnologia                                |
-|------------------|--------------------------------------------|
-| Framework        | Next.js 16 (App Router) + React 19 + TypeScript |
-| Estilização      | Tailwind CSS 4 + Shadcn UI                |
-| Carrossel        | Embla Carousel                            |
-| CMS              | Sanity (projectId: `vaonnaw6`)            |
-| Banco de dados   | Supabase (PostgreSQL)                     |
-| Deploy           | Vercel                                    |
-
----
-
-## Páginas (rotas em PT-BR)
-
-| Rota                              | Descrição                                              |
-|-----------------------------------|---------------------------------------------------------|
-| `/`                               | Home — Hero carrossel, notícias, doação, eventos, parceiros |
-| `/sobre`                          | História, missão, visão, valores e finalidades         |
-| `/diretoria`                      | Diretoria, conselhos, organograma e núcleos            |
-| `/projetos`                       | Hub com Núcleos e Parcerias                            |
-| `/projetos/nucleos`               | Núcleos temáticos                                       |
-| `/projetos/parceiros`             | Parcerias institucionais                                |
-| `/noticias`                       | Listagem de notícias                                    |
-| `/noticias/[slug]`                | Notícia individual                                       |
-| `/blog`                           | Artigos e reflexões                                      |
-| `/blog/[slug]`                    | Artigo individual                                        |
-| `/transparencia/relatorios`       | Relatórios anuais                                        |
-| `/transparencia/demonstrativo`    | Demonstrativo financeiro                                 |
-| `/transparencia/editais`          | Editais e parcerias                                      |
-| `/transparencia/projetos`         | Projetos aprovados                                       |
-| `/doacoes`                        | Doação via PIX (copiar chave + WhatsApp)                |
-| `/contato`                        | E-mail, WhatsApp, redes sociais, mapa                   |
-| `/studio`                         | Sanity Studio (CMS embeddado)                            |
-
----
-
-## Estrutura de Pastas
-
-```
-src/
-├── app/                                # Rotas e páginas (App Router)
-│   ├── page.tsx                        # Home
-│   ├── layout.tsx                      # Layout raiz
-│   ├── globals.css                     # Estilos globais e tokens de cor
-│   ├── sobre/
-│   ├── diretoria/
-│   │   ├── page.tsx
-│   │   └── MemberCard.tsx              # Card cliente com hover/tap
-│   ├── projetos/
-│   │   ├── nucleos/
-│   │   └── parceiros/
-│   ├── noticias/
-│   │   ├── [slug]/
-│   │   └── NewsClient.tsx
-│   ├── blog/
-│   │   ├── [slug]/
-│   │   └── BlogClient.tsx
-│   ├── transparencia/
-│   │   ├── relatorios/
-│   │   ├── demonstrativo/
-│   │   ├── editais/
-│   │   └── projetos/
-│   ├── doacoes/
-│   ├── contato/
-│   └── studio/                         # Sanity Studio embeddado
-│
-├── components/
-│   ├── layout/                         # AccessibilityBar, Header, Footer, SiteChrome
-│   ├── sections/                       # Hero, NewsSection, EventsSection, DonationsCTA, PartnersSection
-│   ├── shared/                         # CopyPixButton, BackToTop
-│   └── ui/                             # Shadcn primitives (button, input, etc.)
-│
-├── sanity/
-│   ├── config.ts                       # Configuração do Studio
-│   └── schemas/                        # noticia, evento, artigo, relatorio, edital, projetoAprovado, demonstrativo
-│
-└── lib/
-    ├── sanity.ts                       # Cliente Sanity + urlFor
-    ├── supabase.ts                     # Cliente Supabase
-    └── utils.ts                        # Helpers
-```
-
----
-
-## Identidade Visual
-
-Cores da paleta oficial (gerada a partir do logotipo):
-
-| Token            | Valor      | Uso                              |
-|------------------|------------|----------------------------------|
-| Navy (primário)  | `#14387F`  | Headers, títulos, CTAs principais |
-| Navy escuro      | `#061B45`  | Gradientes, contrastes           |
-| Laranja          | `#F7931E`  | Destaques, CTAs secundários      |
-| Laranja escuro   | `#C27215`  | Hover de laranja                  |
-| Azul médio       | `#0069B4`  | Ícones, accent                    |
-| Cinza muito claro| `#F8F9FA`  | Background do site                |
-
----
-
-## Como rodar o projeto
-
-### Pré-requisitos
-
-- Node.js 18+
-- npm
-
-### 1. Clonar o repositório
+Use **Node.js 22.12 ou superior** e npm. O GitHub Actions usa Node.js 24. Instale as dependências e inicie o portal na raiz do repositório.
 
 ```bash
-git clone https://github.com/avs-surdos-sp/vemsonhar-portal.git
-cd vemsonhar-portal
-```
-
-### 2. Instalar dependências
-
-```bash
-npm install
-```
-
-### 3. Variáveis de ambiente
-
-Crie um arquivo `.env.local` na raiz:
-
-```env
-# Sanity
-NEXT_PUBLIC_SANITY_PROJECT_ID=vaonnaw6
-NEXT_PUBLIC_SANITY_DATASET=production
-
-# Supabase
-NEXT_PUBLIC_SUPABASE_URL=sua_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=sua_chave_anonima
-```
-
-### 4. Rodar em desenvolvimento
-
-```bash
+npm ci
 npm run dev
 ```
 
-- Site: [http://localhost:3000](http://localhost:3000)
-- Sanity Studio: [http://localhost:3000/studio](http://localhost:3000/studio)
+- [Portal local](http://localhost:3000)
+- [Sanity Studio local](http://localhost:3000/studio)
 
-### 5. Build para produção
+No VS Code, selecione **TypeScript: Select TypeScript Version → Use Workspace Version** para usar a mesma versão de TypeScript instalada no projeto.
 
-```bash
-npm run build
-npm start
+## Estrutura de pastas
+
+```text
+.
+├── .github/
+│   └── workflows/
+│       └── ci.yml                 # Validação de pull requests
+├── public/                        # Marca, fotos, ícones e outros arquivos públicos
+├── scripts/
+│   └── check-design-tokens.mjs     # Checagem de tokens em CSS e JSX/TSX
+├── specs/                         # Especificações organizadas por mudança
+├── src/
+│   ├── app/
+│   │   ├── (site)/                # Layout e rotas públicas
+│   │   │   ├── page.tsx           # Página inicial
+│   │   │   ├── blog/
+│   │   │   ├── contato/
+│   │   │   ├── diretoria/
+│   │   │   ├── doacoes/
+│   │   │   ├── noticias/
+│   │   │   ├── projetos/
+│   │   │   ├── sobre/
+│   │   │   └── transparencia/
+│   │   ├── studio/                # Sanity Studio com layout próprio
+│   │   ├── globals.css            # Estilos globais e acessibilidade
+│   │   └── layout.tsx             # Layout raiz e metadados
+│   ├── components/
+│   │   ├── layout/                # Cabeçalho, rodapé e barra de acessibilidade
+│   │   ├── sections/              # Seções da página inicial
+│   │   ├── shared/                # Componentes reutilizados pelo portal
+│   │   └── ui/                    # Primitivas de interface do shadcn/ui
+│   ├── lib/                       # Cliente Sanity, consultas GROQ e utilitários
+│   ├── sanity/
+│   │   ├── config.ts              # Configuração do Studio
+│   │   └── schemas/               # Modelos de conteúdo
+│   ├── styles/
+│   │   └── tokens.css             # Tokens de design do AVS
+│   └── types/                     # Declarações globais do TypeScript
+└── tests/
+    └── sanity-queries.test.mjs    # Simulação das consultas com dados fictícios
 ```
 
-### 6. Lint
+O grupo `(site)` reúne as páginas que usam o layout público. Seus caminhos continuam sendo `/`, `/noticias`, `/doacoes` e as demais [rotas do portal](ARCHITECTURE.md#rotas). O Studio abre em `/studio`.
 
-```bash
-npm run lint
-```
+## Tecnologias e conteúdo
 
----
+O frontend usa Next.js App Router, React e TypeScript. A interface usa Tailwind CSS 4, shadcn/ui, Lucide e Embla. O Sanity fornece notícias, artigos e eventos. O portal lê os dados com GROQ e renderiza o conteúdo rico com Portable Text.
 
-## Acessibilidade (WCAG 2.1 AA)
+O [cliente Sanity](src/lib/sanity.ts) e o [Studio](src/sanity/config.ts) usam o dataset `production`, inclusive quando o portal roda em localhost. Operações editoriais com uma conta autorizada afetam esse dataset. Para experimentar filtros e projeções, use a simulação local.
 
-- Barra de acessibilidade fixa com **ajuste de tamanho de fonte** (3 níveis) e **alto contraste**
-- Preferências salvas em `localStorage` (persistem entre sessões)
-- `lang="pt-BR"` no `<html>`
-- HTML semântico: `<header>`, `<main>`, `<footer>`, `<nav>`, `<section>`
-- `aria-labelledby` em seções, `aria-hidden` em decorações, `aria-label` em botões sem texto
-- Skip link visível no foco (WCAG 2.4.1)
-- Navegação completa por teclado
-- Respeita `prefers-reduced-motion` em animações
+## Comandos e verificações
 
----
+| Comando | O que faz |
+| --- | --- |
+| `npm ci` | Instala as dependências do lockfile. |
+| `npm run dev` | Inicia o servidor de desenvolvimento. |
+| `npm run lint` | Verifica o código com ESLint. |
+| `npm run lint:tokens` | Verifica novos nomes de tokens e cores hexadecimais fora das definições de cor. Em um PR, o CI usa a base do PR para a comparação. |
+| `npm run test:sanity` | Executa as consultas de notícias, blog e agenda com dados fictícios. |
+| `npm run build` | Gera a versão de produção. Precisa de acesso ao Sanity e ao Google Fonts. |
+| `npm start` | Inicia o servidor com o build de produção já gerado. |
+| `npm audit` | Consulta os avisos de segurança do npm para a árvore de dependências. |
 
-## Repositório
+A [simulação do Sanity](specs/004-testes-sanity/spec.md) usa as [mesmas consultas GROQ do portal](src/lib/sanity-queries.mjs). Ela verifica ordenação, filtros, limites, busca por slug, campos opcionais e resultados vazios sem rede, token ou conexão ao dataset. Login e publicação no Studio são verificações separadas.
 
-**GitHub:** [avs-surdos-sp/vemsonhar-portal](https://github.com/avs-surdos-sp/vemsonhar-portal)
-**Branches:** `main` (produção) · `dev` (desenvolvimento)
-**Deploy:** [avemsonhar.org.br](https://avemsonhar.org.br)
+O [workflow de CI](.github/workflows/ci.yml) roda ESLint, checagem de tokens, simulação do Sanity e build em pull requests para `dev` e `main`.
+
+## Documentação
+
+| Documento | Conteúdo |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | Instruções de trabalho e fluxo de desenvolvimento orientado por especificações (SDD). |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Stack, rotas, componentes, CMS e entrega. |
+| [constitution.md](constitution.md) | Princípios de preservação, acessibilidade e evolução do portal. |
+| [DESIGN.md](DESIGN.md) | Identidade visual, acessibilidade, tokens e critérios de preservação. |
+
+Para mudanças relevantes, as especificações ficam em `specs/<mudanca>/spec.md`. O [AGENTS.md](AGENTS.md) descreve quando abrir uma spec e como registrar seus critérios de aceite.
+
+## Acessibilidade
+
+O portal oferece barra de acessibilidade com alto contraste, ajuste de tamanho de texto, preferências persistidas e link para pular ao conteúdo. O [DESIGN.md](DESIGN.md) registra os recursos implementados e os critérios para verificar mudanças de interface e conteúdo, incluindo materiais em Libras.
+
+## Repositório e publicação
+
+- [Repositório no GitHub](https://github.com/avs-surdos-sp/vemsonhar-portal)
+- `main` para produção e `dev` para desenvolvimento
+- [Site AVS](https://avemsonhar.org.br), com deploy na Vercel
+- [Licença MIT](LICENSE)
