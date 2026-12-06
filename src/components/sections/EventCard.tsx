@@ -23,7 +23,7 @@ function parseDate(iso: string) {
     dia: String(d).padStart(2, '0'),
     mes: MESES[(m ?? 1) - 1] ?? '',
     ano: y ?? 0,
-    mesNumero: m ?? 1,
+    mesNumero: String(m ?? 1).padStart(2, '0'),
   }
 }
 

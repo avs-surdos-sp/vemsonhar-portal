@@ -12,6 +12,7 @@ A reformulação visual em grade foi adiada a pedido do usuário. A Agenda volta
 - Manter as demais seções da home e as rotas públicas como estão.
 - Ao passar o cursor sobre as opções do seletor de calendário, aplicar a cor de fundo de hover com as opções na mesma posição. Preservar teclado, foco e seleção.
 - Calcular a posição antes de mostrar o painel e mantê-lo junto ao botão durante a rolagem. Fechar se o botão sair da área visível ou se a janela for redimensionada. Em telas baixas, limitar a altura para manter a lista acessível.
+- Exibir os dias do evento conforme publicados no Sanity. Nos intervalos entre anos diferentes, usar `DD/MM/AAAA` nas duas datas.
 
 ## Plano e critérios de aceite
 
@@ -27,3 +28,4 @@ A reformulação visual em grade foi adiada a pedido do usuário. A Agenda volta
 - A verificação de hover no Chromium mediu o seletor, as três opções e os ícones. Somente a cor de fundo mudou, tanto no modo padrão quanto em alto contraste. O fechamento com Escape continuou funcionando.
 - Uma revisão intermediária fixou o painel na janela durante a rolagem. A captura enviada pelo usuário mostrou que essa posição separava a lista do botão. A especificação vigente mantém o painel junto ao botão e preserva o hover sem deslocamento.
 - A verificação no Chromium em 390, 768 e 1440 px mediu a distância entre painel e botão durante a rolagem. O painel permaneceu junto ao botão, fechou quando ele saiu da área visível e manteve os itens imóveis no hover. Em 390 × 250 px, a rolagem interna, o teclado e o download de `.ics` funcionaram.
+- O intervalo publicado de 07/12/2026 a 25/01/2027 apareceu com dois dígitos em ambos os meses no Chromium, nos fusos de São Paulo e Los Angeles. A exportação confirmou o mesmo período de dias inteiros.
