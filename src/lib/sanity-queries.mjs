@@ -41,7 +41,7 @@ export const articleBySlugQuery = `*[_type == "artigo" && slug.current == $slug]
     }`
 
 export const upcomingEventsQuery = `
-  *[_type == "evento" && ativo == true && data >= $today] | order(data asc) [0...4] {
-    _id, titulo, data, horaInicio, local, descricao
+  *[_type == "evento" && ativo == true && data >= $today] | order(data asc) [0...10] {
+    _id, titulo, data, dataFim, horaInicio, local, descricao
   }
 `

@@ -321,6 +321,24 @@ html[data-hc="1"] {
   --brand-cyan:         #00ffff;
 }
 
+html[data-hc="1"] .avs-agenda-timeline {
+  --avs-color-agenda-background: var(--background);
+  --avs-color-agenda-control: var(--card);
+  --avs-color-agenda-date-start: var(--card);
+  --avs-color-agenda-date-end: var(--card);
+  --avs-color-navy: var(--foreground);
+  --avs-color-orange: var(--brand-orange);
+  --avs-color-blue: var(--brand-cyan);
+}
+
+html[data-hc="1"] .avs-agenda-timeline [data-agenda-navigation] {
+  color: var(--background);
+}
+
+html[data-hc="1"] .avs-agenda-calendar {
+  --avs-color-agenda-background: var(--muted);
+}
+
 html[data-hc="1"] body {
   background-color: #1a1a1a !important;
   color: #fff !important;

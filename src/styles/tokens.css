@@ -10,6 +10,16 @@
   --avs-color-editorial-ink: #253751;
   --avs-color-editorial-accent: #F98017;
   --avs-color-editorial-focus: var(--avs-color-blue);
+  --avs-color-agenda-background: #F5F7FA;
+  --avs-color-agenda-control: #EAF0FA;
+  --avs-color-agenda-date-start: var(--avs-color-navy);
+  --avs-color-agenda-date-end: var(--avs-color-navy-dark);
+  --avs-color-calendar-google-blue: #4285F4;
+  --avs-color-calendar-google-green: #34A853;
+  --avs-color-calendar-google-yellow: #FBBC05;
+  --avs-color-calendar-google-red: #EA4335;
+  --avs-color-calendar-outlook-blue: #0078D4;
+  --avs-color-calendar-outlook-mark: var(--avs-color-editorial-surface);
   --avs-size-editorial-container: 83rem;
   --avs-space-editorial-gutter: clamp(1rem, 4vw, 2.75rem);
   --avs-font-size-banner-title: clamp(2rem, 1.05rem + 2.8vw, 3.6rem);

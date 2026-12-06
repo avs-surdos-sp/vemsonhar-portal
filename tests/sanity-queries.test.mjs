@@ -60,9 +60,13 @@ const eventos = [
   { _id: 'evento-10', data: '2026-02-10', _type: 'evento', ativo: true, local: 'Sede fictícia' },
   { _id: 'evento-11-inativo', data: '2026-02-11', _type: 'evento', ativo: false },
   { _id: 'evento-09', data: '2026-02-09', _type: 'evento', ativo: true },
-  { _id: 'evento-13', data: '2026-02-13', _type: 'evento', ativo: true, horaInicio: '14:00' },
+  { _id: 'evento-13', data: '2026-02-13', dataFim: '2026-02-15', _type: 'evento', ativo: true, horaInicio: '14:00' },
   { _id: 'evento-12', data: '2026-02-12', _type: 'evento', ativo: true },
   { _id: 'evento-14', data: '2026-02-14', _type: 'evento', ativo: true },
+  ...Array.from({ length: 8 }, (_, index) => {
+    const day = 15 + index
+    return { _id: `evento-${day}`, data: `2026-02-${day}`, _type: 'evento', ativo: true }
+  }),
 ]
 const amostras = [...noticias, ...artigos, ...eventos]
 
@@ -122,13 +126,16 @@ test('o detalhe do artigo preserva Portable Text e aceita dados opcionais ausent
   })
 })
 
-test('a agenda exibe até quatro eventos ativos a partir da data informada', async () => {
+test('a agenda exibe até dez eventos ativos a partir da data informada', async () => {
   const agenda = await consultar(upcomingEventsQuery, { today: '2026-02-10' })
   assert.deepEqual(agenda.map(({ _id }) => _id), [
-    'evento-10', 'evento-12', 'evento-13', 'evento-14',
+    'evento-10', 'evento-12', 'evento-13', 'evento-14', 'evento-15',
+    'evento-16', 'evento-17', 'evento-18', 'evento-19', 'evento-20',
   ])
   assert.equal(agenda[0].local, 'Sede fictícia')
   assert.equal(agenda[0].horaInicio, null)
+  assert.equal(agenda[0].dataFim, null)
+  assert.equal(agenda[2].dataFim, '2026-02-15')
   assert.equal(agenda[2].horaInicio, '14:00')
 })
 
