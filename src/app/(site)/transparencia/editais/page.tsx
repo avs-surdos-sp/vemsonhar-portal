@@ -1,3 +1,4 @@
+import PageBanner from '@/components/layout/PageBanner'
 import { Metadata } from 'next'
 import { Clock } from 'lucide-react'
 
@@ -10,14 +11,11 @@ export default function EditaisPage() {
   return (
     <main>
       {/* Page Header */}
-      <section className="py-12 px-4" style={{ background: 'linear-gradient(135deg, #14387F 0%, #061B45 100%)' }}>
-        <div className="max-w-4xl mx-auto">
-          <h1 className="text-4xl font-extrabold text-white tracking-tight mb-3">Editais e Parcerias</h1>
-          <p className="text-white/60 text-lg max-w-2xl">
-            Contratos vigentes e concluídos firmados pela ASESP com secretarias de governo, fundos culturais e institutos parceiros.
-          </p>
-        </div>
-      </section>
+      <PageBanner
+        title="Editais e Parcerias"
+        description="Contratos vigentes e concluídos firmados pela ASESP com secretarias de governo, fundos culturais e institutos parceiros."
+        parents={[{ label: 'Transparência' }]}
+      />
 
       {/* Em breve */}
       <div className="max-w-4xl mx-auto px-4 py-20">

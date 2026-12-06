@@ -1,5 +1,6 @@
+import PageBanner from '@/components/layout/PageBanner'
 import { Metadata } from 'next'
-import { Handshake, Clock } from 'lucide-react'
+import { Clock } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Parcerias Institucionais | ASESP',
@@ -10,14 +11,12 @@ export default function ParceirosPage() {
   return (
     <main>
       {/* Page Header */}
-      <section className="py-12 px-4 text-center" style={{ background: 'linear-gradient(135deg, #14387F 0%, #061B45 100%)' }} aria-labelledby="parceiros-titulo">
-        <h1 id="parceiros-titulo" className="text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-3">
-          Parcerias Institucionais
-        </h1>
-        <p className="text-white/60 text-lg max-w-2xl mx-auto">
-          Organizações de governo, educação e sociedade civil que apoiam a ASESP na construção de uma sociedade mais inclusiva.
-        </p>
-      </section>
+      <PageBanner
+        title="Parcerias Institucionais"
+        description="Organizações de governo, educação e sociedade civil que apoiam a ASESP na construção de uma sociedade mais inclusiva."
+        titleId="parceiros-titulo"
+        parents={[{ label: 'Projetos', href: '/projetos' }]}
+      />
 
       {/* Em breve */}
       <div className="max-w-3xl mx-auto px-4 py-24 text-center">

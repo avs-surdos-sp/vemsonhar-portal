@@ -1,3 +1,4 @@
+import PageBanner from '@/components/layout/PageBanner'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { Users, Shield, BookOpen, Star, Heart } from 'lucide-react'
@@ -141,14 +142,10 @@ export default function DiretoriaPage() {
   return (
     <main>
       {/* Page Header */}
-      <section className="py-12 px-4 text-center" style={{ background: 'linear-gradient(135deg, #14387F 0%, #061B45 100%)' }}>
-        <h1 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-3">
-          Diretoria e Estrutura Administrativa
-        </h1>
-        <p className="text-white/60 text-lg max-w-2xl mx-auto">
-          Conheça as pessoas que trabalham pela ASESP e a estrutura que sustenta a associação.
-        </p>
-      </section>
+      <PageBanner
+        title="Diretoria e Estrutura Administrativa"
+        description="Conheça as pessoas que trabalham pela ASESP e a estrutura que sustenta a associação."
+      />
 
       <div className="max-w-5xl mx-auto px-4 py-16 space-y-20">
 

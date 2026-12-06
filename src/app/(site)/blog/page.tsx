@@ -1,3 +1,4 @@
+import PageBanner from '@/components/layout/PageBanner'
 import { sanityClient, urlFor } from '@/lib/sanity'
 import { articleListQuery } from '@/lib/sanity-queries.mjs'
 import { BookOpen, ArrowRight, User, Calendar } from 'lucide-react'
@@ -50,14 +51,11 @@ export default async function BlogPage() {
   return (
     <main>
       {/* Page Header */}
-      <section className="py-12 px-4 text-center" style={{ background: 'linear-gradient(135deg, #14387F 0%, #061B45 100%)' }} aria-labelledby="blog-titulo">
-        <h1 id="blog-titulo" className="text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-3">
-          Blog / Artigos
-        </h1>
-        <p className="text-white/60 text-lg max-w-2xl mx-auto">
-          Artigos, reflexões, entrevistas e tutoriais sobre a comunidade surda, Libras e inclusão.
-        </p>
-      </section>
+      <PageBanner
+        title="Blog / Artigos"
+        description="Artigos, reflexões, entrevistas e tutoriais sobre a comunidade surda, Libras e inclusão."
+        titleId="blog-titulo"
+      />
 
       <div className="max-w-5xl mx-auto px-4 py-14">
         {artigos.length === 0 ? (

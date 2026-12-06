@@ -1,5 +1,6 @@
+import PageBanner from '@/components/layout/PageBanner'
 import { Metadata } from 'next'
-import { Handshake, Clock } from 'lucide-react'
+import { Clock } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Núcleos e Projetos | ASESP',
@@ -10,14 +11,12 @@ export default function NucleosPage() {
   return (
     <main>
       {/* Page Header */}
-      <section className="py-12 px-4 text-center" style={{ background: 'linear-gradient(135deg, #14387F 0%, #061B45 100%)' }} aria-labelledby="nucleos-titulo">
-        <h1 id="nucleos-titulo" className="text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-3">
-          Núcleos e Projetos
-        </h1>
-        <p className="text-white/60 text-lg max-w-2xl mx-auto">
-          Ações concretas da ASESP voltadas à comunidade surda — em todas as fases da vida e em múltiplas dimensões sociais.
-        </p>
-      </section>
+      <PageBanner
+        title="Núcleos e Projetos"
+        description="Ações concretas da ASESP voltadas à comunidade surda — em todas as fases da vida e em múltiplas dimensões sociais."
+        titleId="nucleos-titulo"
+        parents={[{ label: 'Projetos', href: '/projetos' }]}
+      />
 
       {/* Em breve */}
       <div className="max-w-3xl mx-auto px-4 py-24 text-center">

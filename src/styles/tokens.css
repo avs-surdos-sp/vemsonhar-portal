@@ -5,6 +5,15 @@
   --avs-color-orange-dark: #C27215;
   --avs-color-blue: #0069B4;
   --avs-color-pix-icon-tint: #0069B418;
+  --avs-color-editorial-surface: #FFFFFF;
+  --avs-color-banner-background: #EAF4FC;
+  --avs-color-editorial-ink: #253751;
+  --avs-color-editorial-accent: #F98017;
+  --avs-color-editorial-focus: var(--avs-color-blue);
+  --avs-size-editorial-container: 83rem;
+  --avs-space-editorial-gutter: clamp(1rem, 4vw, 2.75rem);
+  --avs-font-size-banner-title: clamp(2rem, 1.05rem + 2.8vw, 3.6rem);
+  --avs-font-size-banner-body: clamp(1.05rem, 0.86rem + 0.65vw, 1.5rem);
 
   --avs-gradient-donation-header: linear-gradient(
     135deg,

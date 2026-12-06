@@ -1,5 +1,6 @@
+import PageBanner from '@/components/layout/PageBanner'
 import { Metadata } from 'next'
-import { Globe, GraduationCap, AccessibilityIcon, CheckCircle2, Heart, Shield, Eye, Star, Zap, Users, BookOpen } from 'lucide-react'
+import { Globe, AccessibilityIcon, CheckCircle2, Heart, Shield, Eye, Star, Zap, Users, BookOpen } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
 
@@ -35,14 +36,11 @@ export default function SobrePage() {
   return (
     <main>
       {/* Page Header */}
-      <section className="py-12 px-4 text-center" style={{ background: 'linear-gradient(135deg, #14387F 0%, #061B45 100%)' }}>
-        <h1 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-3">
-          Sobre a ASESP
-        </h1>
-        <p className="text-white/60 text-lg max-w-2xl mx-auto">
-          Representando e defendendo os direitos da comunidade surda desde 2017.
-        </p>
-      </section>
+      <PageBanner
+        title="Sobre a ASESP"
+        description="Representando e defendendo os direitos da comunidade surda desde 2017."
+        className="avs-page-banner-about"
+      />
 
       <div className="max-w-5xl mx-auto px-4 py-16 space-y-20">
 

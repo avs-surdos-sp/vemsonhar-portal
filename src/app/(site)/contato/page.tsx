@@ -1,3 +1,4 @@
+import PageBanner from '@/components/layout/PageBanner'
 import { Metadata } from 'next'
 import { Mail, Instagram, Linkedin } from 'lucide-react'
 
@@ -19,12 +20,10 @@ export default function ContatoPage() {
   return (
     <main>
       {/* Page Header */}
-      <section className="py-12 px-4 text-center" style={{ background: 'linear-gradient(135deg, #14387F 0%, #061B45 100%)' }}>
-        <h1 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-3">Contato</h1>
-        <p className="text-white/60 text-lg max-w-2xl mx-auto">
-          Entre em contato para dúvidas, parcerias ou suporte à comunidade surda.
-        </p>
-      </section>
+      <PageBanner
+        title="Contato"
+        description="Entre em contato para dúvidas, parcerias ou suporte à comunidade surda."
+      />
 
       <div className="max-w-2xl mx-auto px-4 py-16 space-y-8">
 

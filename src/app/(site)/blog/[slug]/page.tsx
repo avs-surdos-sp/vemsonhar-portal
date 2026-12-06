@@ -1,3 +1,4 @@
+import PageBanner from '@/components/layout/PageBanner'
 import { sanityClient, urlFor } from '@/lib/sanity'
 import { articleSlugsQuery, articleMetadataQuery, articleBySlugQuery } from '@/lib/sanity-queries.mjs'
 import { PortableText } from '@portabletext/react'
@@ -114,50 +115,37 @@ export default async function ArtigoPage({ params }: Props) {
   return (
     <main>
       {/* Hero */}
-      <section
-        className="relative py-24 px-4 overflow-hidden"
-        style={{ background: `linear-gradient(135deg, ${cor}ee 0%, #061B45 100%)` }}
-        aria-labelledby="artigo-titulo"
+      <PageBanner
+        title={artigo.titulo}
+        description={artigo.resumo}
+        titleId="artigo-titulo"
+        parents={[{ label: 'Blog / Artigos', href: '/blog' }]}
       >
-        {artigo.imagemCapa && (
+        <div className="avs-editorial-meta">
+          <span><Tag size={14} aria-hidden="true" /> {label}</span>
+          {artigo.autor && (
+            <span><User size={14} aria-hidden="true" /> {artigo.autor}</span>
+          )}
+          <span>
+            <Calendar size={14} aria-hidden="true" />
+            <time dateTime={artigo.dataPublicacao}>{formatDate(artigo.dataPublicacao)}</time>
+          </span>
+          <Link href="/blog" className="underline underline-offset-2">Voltar ao Blog</Link>
+        </div>
+      </PageBanner>
+
+      {artigo.imagemCapa && (
+        <figure className="avs-editorial-cover">
           <Image
             src={urlFor(artigo.imagemCapa).width(1200).height(500).url()}
             alt={artigo.imagemCapa.alt ?? artigo.titulo}
-            fill className="object-cover opacity-15" priority
+            width={1200}
+            height={500}
+            sizes="(max-width: 768px) 95vw, 768px"
+            priority
           />
-        )}
-
-        <div className="relative max-w-3xl mx-auto">
-          <Link href="/blog"
-            className="inline-flex items-center gap-2 text-white/70 hover:text-white text-sm mb-8 transition-colors">
-            <ArrowLeft size={16} /> Voltar ao Blog
-          </Link>
-
-          <div className="flex flex-wrap items-center gap-3 mb-4">
-            <span className="text-sm font-bold px-3 py-1 rounded-full text-white"
-              style={{ background: 'rgba(255,255,255,0.2)' }}>
-              <Tag size={12} className="inline mr-1" aria-hidden="true" />
-              {label}
-            </span>
-            {artigo.autor && (
-              <span className="text-white/60 text-sm flex items-center gap-1">
-                <User size={12} aria-hidden="true" /> {artigo.autor}
-              </span>
-            )}
-            <span className="text-white/60 text-sm flex items-center gap-1">
-              <Calendar size={12} aria-hidden="true" /> {formatDate(artigo.dataPublicacao)}
-            </span>
-          </div>
-
-          <h1 id="artigo-titulo"
-            className="text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight mb-4">
-            {artigo.titulo}
-          </h1>
-          {artigo.resumo && (
-            <p className="text-white/70 text-lg leading-relaxed">{artigo.resumo}</p>
-          )}
-        </div>
-      </section>
+        </figure>
+      )}
 
       {/* Conteúdo */}
       <article className="max-w-3xl mx-auto px-4 py-14">

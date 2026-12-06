@@ -1,3 +1,4 @@
+import PageBanner from '@/components/layout/PageBanner'
 import { Metadata } from 'next'
 import { Clock } from 'lucide-react'
 
@@ -10,14 +11,11 @@ export default function ProjetosAprovadosPage() {
   return (
     <main>
       {/* Hero */}
-      <section className="py-12 px-4" style={{ background: 'linear-gradient(135deg, #14387F 0%, #061B45 100%)' }}>
-        <div className="max-w-4xl mx-auto">
-          <h1 className="text-4xl font-extrabold text-white tracking-tight mb-3">Projetos Aprovados</h1>
-          <p className="text-white/60 text-lg max-w-2xl">
-            Projetos da ASESP com financiamento aprovado por órgãos públicos e privados, com impacto direto na comunidade surda.
-          </p>
-        </div>
-      </section>
+      <PageBanner
+        title="Projetos Aprovados"
+        description="Projetos da ASESP com financiamento aprovado por órgãos públicos e privados, com impacto direto na comunidade surda."
+        parents={[{ label: 'Transparência' }]}
+      />
 
       {/* Em breve */}
       <div className="max-w-4xl mx-auto px-4 py-20">

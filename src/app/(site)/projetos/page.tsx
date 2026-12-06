@@ -1,3 +1,4 @@
+import PageBanner from '@/components/layout/PageBanner'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { Layers, Handshake, ArrowRight } from 'lucide-react'
@@ -33,14 +34,10 @@ export default function ProjetosHubPage() {
   return (
     <main>
       {/* Page Header */}
-      <section className="py-12 px-4 text-center" style={{ background: 'linear-gradient(135deg, #14387F 0%, #061B45 100%)' }}>
-        <h1 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-3">
-          Projetos
-        </h1>
-        <p className="text-white/60 text-lg max-w-2xl mx-auto">
-          Conheça as iniciativas e parcerias que fortalecem a ASESP.
-        </p>
-      </section>
+      <PageBanner
+        title="Projetos"
+        description="Conheça as iniciativas e parcerias que fortalecem a ASESP."
+      />
 
       {/* Cards de navegação */}
       <div className="max-w-4xl mx-auto px-4 py-16">

@@ -1,3 +1,4 @@
+import PageBanner from '@/components/layout/PageBanner'
 import { sanityClient, urlFor } from '@/lib/sanity'
 import { newsSlugsQuery, newsMetadataQuery, newsBySlugQuery } from '@/lib/sanity-queries.mjs'
 import { PortableText } from '@portabletext/react'
@@ -86,50 +87,34 @@ export default async function NoticiaPage({ params }: Props) {
 
   return (
     <main>
-      <section
-        className="relative py-24 px-4 overflow-hidden"
-        style={{ background: `linear-gradient(135deg, ${cor}ee 0%, #061B45 100%)` }}
-        aria-labelledby="noticia-titulo"
+      <PageBanner
+        title={noticia.titulo}
+        description={noticia.resumo}
+        titleId="noticia-titulo"
+        parents={[{ label: 'Notícias', href: '/noticias' }]}
       >
-        {noticia.imagemCapa && (
+        <div className="avs-editorial-meta">
+          <span><Tag size={14} aria-hidden="true" /> {label}</span>
+          <span>
+            <Calendar size={14} aria-hidden="true" />
+            <time dateTime={noticia.dataPublicacao}>{formatDate(noticia.dataPublicacao)}</time>
+          </span>
+          <Link href="/noticias" className="underline underline-offset-2">Voltar às notícias</Link>
+        </div>
+      </PageBanner>
+
+      {noticia.imagemCapa && (
+        <figure className="avs-editorial-cover">
           <Image
             src={urlFor(noticia.imagemCapa).width(1200).height(500).url()}
             alt={noticia.imagemCapa.alt ?? noticia.titulo}
-            fill
-            className="object-cover opacity-20"
+            width={1200}
+            height={500}
+            sizes="(max-width: 768px) 95vw, 768px"
             priority
           />
-        )}
-        <div className="relative max-w-3xl mx-auto">
-          <Link
-            href="/noticias"
-            className="inline-flex items-center gap-2 text-white/70 hover:text-white text-sm mb-8 transition-colors"
-          >
-            <ArrowLeft size={16} /> Voltar às notícias
-          </Link>
-
-          <div className="flex items-center gap-3 mb-4">
-            <span
-              className="text-sm font-bold px-3 py-1 rounded-full text-white"
-              style={{ background: 'rgba(255,255,255,0.2)' }}
-            >
-              <Tag size={12} className="inline mr-1" aria-hidden="true" />
-              {label}
-            </span>
-            <span className="text-white/60 text-sm flex items-center gap-1">
-              <Calendar size={12} aria-hidden="true" />
-              {formatDate(noticia.dataPublicacao)}
-            </span>
-          </div>
-
-          <h1 id="noticia-titulo" className="text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight mb-4">
-            {noticia.titulo}
-          </h1>
-          {noticia.resumo && (
-            <p className="text-white/70 text-lg leading-relaxed">{noticia.resumo}</p>
-          )}
-        </div>
-      </section>
+        </figure>
+      )}
 
       <article className="max-w-3xl mx-auto px-4 py-14">
         {noticia.conteudo && noticia.conteudo.length > 0 ? (
