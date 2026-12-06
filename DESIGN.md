@@ -4,13 +4,19 @@
 
 O AVS é um portal institucional e comunitário voltado à comunidade surda paulista. A [página Sobre](<src/app/(site)/sobre/page.tsx>) relaciona a história da associação à mobilização surda, à defesa de direitos e à valorização da Libras. Agenda, notícias, projetos, contato e doações oferecem caminhos para conhecer, participar e apoiar as ações da associação.
 
-A linguagem visual combina azul-marinho e gradientes nos cabeçalhos, laranja nos destaques, fonte Inter, títulos fortes e cartões arredondados. As mãos no [símbolo da marca](public/logo-avs.svg) e no [carrossel da home](src/components/sections/Hero.tsx) fazem parte da identidade do portal. O carrossel combina boas-vindas, história e doações. Preserve a relação entre a imagem, o texto e a ação de cada destaque.
+A linguagem visual combina azul-marinho nos títulos, laranja nos destaques, fonte Inter, títulos fortes e cartões arredondados. As mãos no [símbolo da marca](public/logo-avs.svg) e no [carrossel da home](src/components/sections/Hero.tsx) fazem parte da identidade do portal. O carrossel combina boas-vindas, história e doações. Preserve a relação entre a imagem, o texto e a ação de cada destaque.
 
 ## Referência atual
 
 Os valores e comportamentos vigentes estão em [tokens.css](src/styles/tokens.css), [globals.css](src/app/globals.css), no [layout raiz](src/app/layout.tsx) e nos componentes que os usam. A interface combina Tailwind CSS 4, shadcn/ui e estilos locais. A paleta inclui azul-marinho `#14387F`, azul-marinho escuro `#061B45`, laranja `#F7931E`, laranja escuro `#C27215` e azul médio `#0069B4`. Os aliases `--brand-*` preservam o comportamento das referências existentes. A escala de cantos arredondados parte da variável `--radius`.
 
 A [barra de acessibilidade](src/components/layout/AccessibilityBar.tsx) oferece alto contraste, link para pular ao conteúdo e três tamanhos de texto. O CSS aplica 112,5% e 125% para os dois tamanhos ampliados. O navegador persiste as preferências nas chaves `avs-hc` e `avs-fs`. O CSS também contém regras de movimento reduzido, e o Hero usa reprodução automática. A experiência com teclado e movimento reduzido deve ser conferida no navegador.
+
+### Cabeçalhos de página e Agenda
+
+Os [cabeçalhos públicos](specs/005-cabecalhos-de-pagina/spec.md) usam fundo azul-claro uniforme, títulos azul-marinho, breadcrumb e um traço laranja antes da descrição. Em artigos e notícias, a capa fica logo abaixo da área de título quando o conteúdo a fornece.
+
+A [Agenda da home](specs/006-agenda-da-home/spec.md) usa a linha do tempo de produção, com fundo cinza-claro, data em cápsula azul à esquerda e cartão branco à direita. O controle no topo do cartão expande descrições longas. O seletor de calendário acompanha o botão enquanto ele está visível. As opções mudam apenas a cor de fundo no hover.
 
 ## Convenção para tokens
 

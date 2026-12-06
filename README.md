@@ -75,13 +75,14 @@ O [cliente Sanity](src/lib/sanity.ts) e o [Studio](src/sanity/config.ts) usam o 
 | `npm run lint` | Verifica o código com ESLint. |
 | `npm run lint:tokens` | Verifica novos nomes de tokens e cores hexadecimais fora das definições de cor. Em um PR, o CI usa a base do PR para a comparação. |
 | `npm run test:sanity` | Executa as consultas de notícias, blog e agenda com dados fictícios. |
+| `npm run test:calendar` | Verifica os links de Google Calendar e Outlook e o conteúdo do arquivo `.ics` da Agenda. |
 | `npm run build` | Gera a versão de produção. Precisa de acesso ao Sanity e ao Google Fonts. |
 | `npm start` | Inicia o servidor com o build de produção já gerado. |
 | `npm audit` | Consulta os avisos de segurança do npm para a árvore de dependências. |
 
 A [simulação do Sanity](specs/004-testes-sanity/spec.md) usa as [mesmas consultas GROQ do portal](src/lib/sanity-queries.mjs). Ela verifica ordenação, filtros, limites, busca por slug, campos opcionais e resultados vazios sem rede, token ou conexão ao dataset. Login e publicação no Studio são verificações separadas.
 
-O [workflow de CI](.github/workflows/ci.yml) roda ESLint, checagem de tokens, simulação do Sanity e build em pull requests para `dev` e `main`.
+O [workflow de CI](.github/workflows/ci.yml) roda ESLint, checagem de tokens, simulação do Sanity, testes de calendário e build em pull requests para `dev` e `main`.
 
 ## Documentação
 

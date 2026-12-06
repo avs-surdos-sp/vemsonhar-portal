@@ -37,5 +37,7 @@ jobs:
         run: npm run lint:tokens -- "$AVS_BASE_SHA"
       - name: Simulação das consultas do Sanity
         run: npm run test:sanity
+      - name: Exportação para calendários
+        run: npm run test:calendar
       - name: Build
         run: npm run build
